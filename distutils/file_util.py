@@ -187,7 +187,8 @@ def move_file(src, dst, verbose=True):  # noqa: C901
             f"can't move '{src}': destination '{dst}' already exists"
         )
 
-    if not isdir(dirname(dst)):
+    dst_dir = dirname(dst)
+    if dst_dir and not isdir(dst_dir):
         raise DistutilsFileError(
             f"can't move '{src}': destination '{dst}' not a valid path"
         )

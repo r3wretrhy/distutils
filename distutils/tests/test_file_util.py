@@ -106,3 +106,12 @@ class TestFileUtil:
         os.utime(self.source, ns=(1_234_567_891, 1_234_567_891))
         copy_file(self.source, self.target)
         assert os.stat(self.target).st_mtime_ns == os.stat(self.source).st_mtime_ns
+
+    def test_move_file_relative_bare_destination(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        jaraco.path.build({'f1': 'some content'})
+
+        result = move_file('f1', 'f2', verbose=False)
+        assert result == 'f2'
+        assert not (tmp_path / 'f1').exists()
+        assert (tmp_path / 'f2').read_text(encoding='utf-8') == 'some content'
