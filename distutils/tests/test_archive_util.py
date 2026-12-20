@@ -335,3 +335,10 @@ class ArchiveUtilTestCase(support.TempdirManager):
             for member in archive.getmembers():
                 assert member.uid == 0
                 assert member.gid == 0
+
+
+def test_make_archive_cwd_unknown_format(tmp_path):
+    current_dir = os.getcwd()
+    with pytest.raises(ValueError, match="unknown archive format"):
+        make_archive(str(tmp_path / 'archive'), 'xxx', root_dir=tmp_path)
+    assert os.getcwd() == current_dir
