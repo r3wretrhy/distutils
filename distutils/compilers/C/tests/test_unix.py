@@ -409,3 +409,22 @@ class TestUnixCCompiler:
             compiler.find_library_file(reversed(dirs), 'abc').replace('\\', '/')
             == '/foo/bar/existing/libabc.a'
         )
+
+    def test_default_cxx_linker_executables(self):
+        compiler = unix.Compiler()
+        assert compiler.linker_exe_cxx == ['c++']
+        with (
+            mock.patch.object(compiler, 'call', return_value=None) as mock_call,
+            mock.patch.object(compiler, '_need_link', return_value=True),
+            mock.patch.object(compiler, 'mkpath', return_value=None),
+        ):
+            compiler.link_shared_object(['a.o'], 'libfoo.so', target_lang='c++')
+            assert mock_call.call_args[0][0] == ['c++', '-shared', 'a.o', '-o', 'libfoo.so']
+
+            compiler.link_executable(['a.o'], 'foo', target_lang='c++')
+            assert mock_call.call_args[0][0] == [
+                'c++',
+                'a.o',
+                '-o',
+                compiler.executable_filename('foo'),
+            ]

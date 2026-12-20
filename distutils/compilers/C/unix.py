@@ -149,7 +149,7 @@ class Compiler(base.Compiler):
         'linker_so': ["cc", "-shared"],
         'linker_so_cxx': ["c++", "-shared"],
         'linker_exe': ["cc"],
-        'linker_exe_cxx': ["c++", "-shared"],
+        'linker_exe_cxx': ["c++"],
         'archiver': ["ar", "-cr"],
         'ranlib': None,
     }
