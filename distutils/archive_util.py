@@ -255,24 +255,24 @@ def make_archive(
         base_name = os.path.abspath(base_name)
         os.chdir(root_dir)
 
-    if base_dir is None:
-        base_dir = os.curdir
-
-    kwargs: dict[str, str | bool | None] = {}
-
     try:
-        format_info = ARCHIVE_FORMATS[format]
-    except KeyError:
-        raise ValueError(f"unknown archive format '{format}'")
+        if base_dir is None:
+            base_dir = os.curdir
 
-    func = format_info[0]
-    kwargs.update(format_info[1])
+        kwargs: dict[str, str | bool | None] = {}
 
-    if format != 'zip':
-        kwargs['owner'] = owner
-        kwargs['group'] = group
+        try:
+            format_info = ARCHIVE_FORMATS[format]
+        except KeyError:
+            raise ValueError(f"unknown archive format '{format}'")
 
-    try:
+        func = format_info[0]
+        kwargs.update(format_info[1])
+
+        if format != 'zip':
+            kwargs['owner'] = owner
+            kwargs['group'] = group
+
         filename = func(base_name, base_dir, **kwargs)
     finally:
         if root_dir is not None:
